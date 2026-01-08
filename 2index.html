@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildCalc Pro</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body { font-family: -apple-system, sans-serif; background: #f4f4f9; margin: 0; padding: 20px; color: #333; }
+        .app-card { background: white; border-radius: 20px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); max-width: 400px; margin: auto; }
+        h1 { color: #1a73e8; font-size: 24px; text-align: center; margin-bottom: 5px; }
+        .tagline { text-align: center; font-size: 12px; color: #777; margin-bottom: 25px; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #555; }
+        input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; font-size: 16px; }
+        button { background: #1a73e8; color: white; border: none; padding: 15px; width: 100%; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .result-area { display: none; margin-top: 20px; background: #e8f0fe; padding: 15px; border-radius: 12px; text-align: center; border: 1px solid #d2e3fc; }
+        .footer-links { text-align: center; margin-top: 30px; }
+        .coffee-link { color: #f39c12; font-weight: bold; text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<div class="app-card">
+    <h1>BuildCalc Pro</h1>
+    <p class="tagline">Smart estimates for smart builders</p>
+
+    <div id="calculator">
+        <div class="input-group">
+            <label>Length (Feet)</label>
+            <input type="number" id="L" placeholder="0">
+        </div>
+        <div class="input-group">
+            <label>Width (Feet)</label>
+            <input type="number" id="W" placeholder="0">
+        </div>
+        <div class="input-group">
+            <label>Thickness (Inches)</label>
+            <input type="number" id="T" value="4">
+        </div>
+        <button onclick="calculate()">Get Estimate</button>
+    </div>
+
+    <div id="result" class="result-area">
+        <span style="font-size: 14px; color: #1967d2;">Total Required</span><br>
+        <span id="yardage" style="font-size: 28px; color: #1a73e8;">0</span> <strong>Yards</strong>
+        <p id="bags" style="margin: 5px 0 0; font-size: 14px; color: #555;"></p>
+        <button onclick="generatePDF()" style="background: #34a853; margin-top: 15px; font-size: 14px;">📩 Download PDF Report</button>
+    </div>
+
+    <div class="footer-links">
+        <a href="#" class="coffee-link">☕ Buy Me a Coffee</a>
+    </div>
+</div>
+
+<script>
+    function calculate() {
+        const l = document.getElementById('L').value;
+        const w = document.getElementById('W').value;
+        const t = document.getElementById('T').value / 12;
+        const yards = ((l * w * t) / 27).toFixed(2);
+        const bags = Math.ceil(yards * 45);
+
+        document.getElementById('yardage').innerText = yards;
+        document.getElementById('bags').innerText = "Approx. " + bags + " bags (80lb)";
+        document.getElementById('result').style.display = 'block';
+    }
+
+    function generatePDF() {
+        const element = document.body;
+        html2pdf().from(element).save('My-Estimate.pdf');
+    }
+</script>
+
+</body>
+</html>
